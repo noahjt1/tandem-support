@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Tandem Privacy Policy</title>
+<style>
+  /* Same design tokens as the Rows pages (neutral monochrome theme). Flat surfaces, hairline borders, no shadows or gradients. */
+  :root {
+    /* radius */
+    --radius-tiny: 4px;
+    --radius-control: 12px;
+    --radius-card: 28px;
+
+    /* spacing */
+    --space-1: 2px;
+    --space-2: 4px;
+    --space-3: 8px;
+    --space-4: 12px;
+    --space-5: 16px;
+    --space-6: 20px;
+    --space-7: 28px;
+
+    /* strokes and heights */
+    --stroke-hairline: 1px;
+    --height-compact: 44px;
+
+    /* colour roles: light */
+    --surface-page: #F5F5F6;
+    --surface-card: #FAFAFA;
+    --surface-raised: #FFFFFF;
+    --border: rgba(142, 142, 147, 0.19);
+    --text: #000000;
+    --text-muted: #6C6C70;
+    --accent: #000000;
+    --text-on-accent: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface-page: #000000;
+      --surface-card: #1C1C1E;
+      --surface-raised: #2C2C2E;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #FFFFFF;
+      --text-muted: #9E9EA3;
+      --accent: #FFFFFF;
+      --text-on-accent: #000000;
+    }
+  }
+  :root[data-theme="dark"] {
+    --surface-page: #000000;
+    --surface-card: #1C1C1E;
+    --surface-raised: #2C2C2E;
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #FFFFFF;
+    --text-muted: #9E9EA3;
+    --accent: #FFFFFF;
+    --text-on-accent: #000000;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--surface-page);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    font-size: 17px;          /* type.body */
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-7) var(--space-5) calc(var(--space-7) * 2);
+  }
+
+  .app-icon {
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin-bottom: var(--space-6);
+  }
+
+  /* type.display */
+  h1 {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-3);
+  }
+
+  /* type.caption */
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0 0 var(--space-7);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Cards: surface.card, hairline border, radius.card, space.5 padding */
+  .card {
+    background: var(--surface-card);
+    border: var(--stroke-hairline) solid var(--border);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+  }
+
+  .summary { margin-bottom: var(--space-7); }
+  .summary .tag {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-radius: var(--radius-control);
+    padding: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-4);
+    font-size: 13px;          /* type.footnote, semibold */
+    font-weight: 600;
+  }
+  .summary p { color: var(--text); }
+
+  /* Contents: solid chips, 44pt tap height */
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+  nav.toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--height-compact);
+    padding: 0 var(--space-5);
+    background: var(--surface-card);
+    border: var(--stroke-hairline) solid var(--border);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;          /* type.secondary */
+  }
+  nav.toc a:hover { background: var(--surface-raised); }
+  nav.toc a:focus-visible, a.inline:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  section {
+    margin-bottom: var(--space-7);
+    scroll-margin-top: var(--space-7);
+  }
+
+  /* type.title */
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-4);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  h2 .num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 var(--space-3);
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border-radius: var(--radius-control);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  p { margin: 0 0 var(--space-4); color: var(--text-muted); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  ul { margin: 0 0 var(--space-4); padding-left: var(--space-6); color: var(--text-muted); }
+  ul:last-child { margin-bottom: 0; }
+  li { margin-bottom: var(--space-3); }
+  li:last-child { margin-bottom: 0; }
+  li::marker { color: var(--accent); }
+
+  /* Fact rows: surface.raised items sitting on the card */
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+  }
+  .fact-row {
+    background: var(--surface-raised);
+    border: var(--stroke-hairline) solid var(--border);
+    border-radius: var(--radius-control);
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    gap: var(--space-5);
+    font-size: 15px;          /* type.secondary */
+  }
+  .fact-row .label {
+    flex: 0 0 150px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .fact-row .value { color: var(--text); }
+
+  a.inline {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* type.caption */
+  footer {
+    margin-top: var(--space-7);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Support page additions */
+  .contact-card .facts { margin-bottom: 0; }
+  .faq { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+  .faq .fact-row { flex-direction: column; gap: var(--space-2); }
+  .faq .q { color: var(--text); font-weight: 600; }
+  .faq .a { color: var(--text-muted); }
+
+  @media (max-width: 520px) {
+    h1 { font-size: 30px; }
+    .fact-row { flex-direction: column; gap: var(--space-2); }
+    .fact-row .label { flex: none; }
+  }
+</style>
+
+</head>
+<body>
+<div class="page">
+<img class="app-icon" src="../icon.png" width="72" height="72" alt="Tandem app icon">
+<h1>Tandem Privacy Policy</h1>
+<div class="meta"><span>Effective 1 January 2027</span><span>App: Tandem: AI Usage Tracker, for Mac</span><span>Contact: noahtodd07@icloud.com</span></div>
+<div class="card summary"><span class="tag">In one sentence</span><p>Tandem cannot go online and has no accounts, ads or analytics, so it never sends me your data.</p></div>
+<nav class="toc" aria-label="Sections"><a href="#collect">1. Information collected</a><a href="#reads">2. What the app reads</a><a href="#setup">3. The setup command</a><a href="#storage">4. What is saved on your Mac</a><a href="#sharing">5. Third parties</a><a href="#email">6. If you email me</a><a href="#changes">7. Changes to this policy</a><a href="#contact">8. Contact</a></nav>
+<section id="collect" class="card"><h2><span class="num">01</span>Information collected</h2><p>None. Tandem does not collect, transmit or sell any personal data. It has no servers and no network access.</p></section>
+<section id="reads" class="card"><h2><span class="num">02</span>What the app reads</h2><div class="facts"><div class="fact-row"><div class="label">Data read</div><div class="value">Usage percentages and reset times in the .tandem folder you choose, and when Claude Code last ran its status line</div></div><div class="fact-row"><div class="label">Where it goes</div><div class="value">Nowhere. It is read and shown on your Mac</div></div></div><p>Tandem does not read your conversations or login details.</p></section>
+<section id="setup" class="card"><h2><span class="num">03</span>The setup command</h2><p>You run it yourself in Terminal. It adds a status line to your Claude Code settings, keeping any you already have, and saves a backup of each settings file it changes. The status line writes your usage percentages and reset times to the .tandem folder.</p></section>
+<section id="storage" class="card"><h2><span class="num">04</span>What is saved on your Mac</h2><p>Your account names, labels, colours, settings and latest figures. To remove everything, run the removal command from Settings, delete Tandem, then delete the <strong>.tandem</strong> folder in your home folder.</p></section>
+<section id="sharing" class="card"><h2><span class="num">05</span>Third parties</h2><p>Tandem contains no third-party analytics, advertising, tracking or crash-reporting code. Apple handles your App Store purchase under its own privacy policy, and I never see your payment details.</p><p>This page and the support page are hosted by GitHub, which records visitors' IP addresses for security. That applies to these web pages and not to the app. See the <a class="inline" href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">GitHub Privacy Statement</a>.</p></section>
+<section id="email" class="card"><h2><span class="num">06</span>If you email me</h2><p>I use your email address and message only to reply to you and fix the problem. I delete support emails within 12 months of the problem being solved. You can ask me to delete yours sooner.</p></section>
+<section id="changes" class="card"><h2><span class="num">07</span>Changes to this policy</h2><p>If Tandem's data practices change, this policy will be updated first, with a new effective date above.</p></section>
+<section id="contact" class="card"><h2><span class="num">08</span>Contact</h2><p>Questions about this policy can be sent to <a class="inline" href="mailto:noahtodd07@icloud.com">noahtodd07@icloud.com</a>.</p></section>
+<footer>Tandem is developed independently and is not affiliated with or endorsed by Anthropic. © 2027 Noah Todd. <a class="inline" href="../">Support</a></footer>
+</div>
+</body>
+</html>
